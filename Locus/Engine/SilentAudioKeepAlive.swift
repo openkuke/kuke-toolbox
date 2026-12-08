@@ -23,9 +23,9 @@ final class SilentAudioKeepAlive {
             p.play()
             player = p
             wasActive = true
-            NSLog("[Locus] silent audio keep-alive started")
+            NSLog("[酷客] silent audio keep-alive started")
         } catch {
-            NSLog("[Locus] silent audio keep-alive failed: %@", error.localizedDescription)
+            NSLog("[酷客] silent audio keep-alive failed: %@", error.localizedDescription)
         }
     }
 

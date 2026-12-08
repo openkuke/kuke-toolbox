@@ -24,7 +24,6 @@ targets:
       - path: Locus
         excludes:
           - "**/Info.plist"
-      - path: AppIcon.icon
       - path: Vendor/idevice/module.modulemap
         buildPhase: none
       - path: Vendor/idevice/idevice.h
