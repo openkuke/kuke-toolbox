@@ -137,7 +137,7 @@ struct PhotoDedupeView: View {
         let avg = values.reduce(0, +) / Double(values.count)
         var hash: UInt64 = 0
         for (i, v) in values.enumerated() where v > avg {
-            hash |= (1 << UInt64(i))
+            hash |= (UInt64(1) << UInt64(i))
         }
         return hash
     }
