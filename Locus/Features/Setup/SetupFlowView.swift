@@ -366,7 +366,7 @@ struct SetupFlowView: View {
         }
     }
 
-    private func tipRow(systemImage: String, title: String, detail: String) -> some View {
+    private func tipRow(systemImage: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
@@ -385,7 +385,7 @@ struct SetupFlowView: View {
 
     // MARK: - Shared
 
-    private func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
+    private func primaryButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.headline)

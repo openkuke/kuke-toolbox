@@ -126,3 +126,8 @@
 "Step %lld of %lld" = "第 %lld 步，共 %lld 步";
 "Step %d of %d" = "第 %d 步，共 %d 步";
 "%@ (%@)" = "%@（%@）";
+
+/* 引导页小标题 */
+"Installed" = "已安装";
+"Connect" = "连接";
+"Install" = "安装";
