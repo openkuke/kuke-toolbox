@@ -15,7 +15,7 @@ struct LocusApp: App {
         WindowGroup {
             Group {
                 if showMap {
-                    RootView()
+                    ToolboxHomeView()
                 } else {
                     SetupFlowView(initialStep: SetupGate.initialStep(hasPairingFile: pairing.hasPairingFile)) {
                         SetupGate.markComplete()
