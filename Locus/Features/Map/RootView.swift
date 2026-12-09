@@ -126,7 +126,7 @@ struct StatusBarView: View {
                 .frame(width: 8, height: 8)
                 .shadow(color: color.opacity(0.7), radius: 4)
 
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
 
@@ -206,7 +206,7 @@ struct BottomControlsView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "dot.circle.and.hand.point.up.left.fill")
-                        Text(session.joystickActive ? "On" : "Joy")
+                        Text(LocalizedStringKey(session.joystickActive ? "On" : "Joy"))
                             .lineLimit(1)
                     }
                     .font(.subheadline.weight(.semibold))

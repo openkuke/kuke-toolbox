@@ -131,3 +131,28 @@
 "Installed" = "已安装";
 "Connect" = "连接";
 "Install" = "安装";
+
+/* 单词类文案（之前漏筛） */
+"About" = "关于";
+"Cancel" = "取消";
+"Close" = "关闭";
+"Delete" = "删除";
+"Done" = "完成";
+"Favorites" = "收藏";
+"Name" = "名称";
+"OK" = "好";
+"Paired" = "已配对";
+"Places" = "地点";
+"Privacy" = "隐私";
+"Recents" = "最近";
+"Rename" = "重命名";
+"Routes" = "路线";
+"Save" = "保存";
+"Settings" = "设置";
+"Stop" = "停止";
+"Teleport" = "传送";
+"Tunnel" = "隧道";
+"On" = "开启";
+"Joy" = "摇杆";
+"Spoofing" = "传送中";
+"Teleport your location.\nNo computer required." = "传送你的位置。\n不需要电脑。";
