@@ -12,12 +12,16 @@ struct ToolboxHomeView: View {
         let icon: String
         let tint: Color
         let kind: Kind
-        enum Kind { case location, device, network, files, about }
+        enum Kind { case location, device, storage, photos, battery, speed, network, files, about }
     }
 
     private let tools: [Tool] = [
         .init(title: "虚拟定位", subtitle: "传送 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
         .init(title: "设备信息", subtitle: "型号 / 电池 / 存储", icon: "iphone.gen3", tint: .blue, kind: .device),
+        .init(title: "存储分析", subtitle: "大文件 / 类型统计", icon: "internaldrive", tint: .teal, kind: .storage),
+        .init(title: "相册查重", subtitle: "找相似照片 / 批量删", icon: "photo.on.rectangle.angled", tint: .pink, kind: .photos),
+        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .green, kind: .battery),
+        .init(title: "网速测试", subtitle: "下行 / 延迟", icon: "speedometer", tint: .yellow, kind: .speed),
         .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .purple, kind: .network),
         .init(title: "文件传输", subtitle: "局域网互传 / 浏览器", icon: "folder.fill", tint: .orange, kind: .files),
         .init(title: "关于", subtitle: "版本 / 开源说明", icon: "info.circle.fill", tint: .gray, kind: .about),
@@ -45,6 +49,10 @@ struct ToolboxHomeView: View {
         switch kind {
         case .location: RootView()
         case .device: DeviceInfoView()
+        case .storage: StorageAnalysisView()
+        case .photos: PhotoDedupeView()
+        case .battery: BatteryHealthView()
+        case .speed: SpeedTestView()
         case .network: NetworkToolsView()
         case .files: FileBrowserView()
         case .about: AboutView()
