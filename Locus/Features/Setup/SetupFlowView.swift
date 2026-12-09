@@ -281,7 +281,7 @@ struct SetupFlowView: View {
         .locusGlass(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
-    private func stepRow(_ n: Int, _ text: String) -> some View {
+    private func stepRow(_ n: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(n)")
                 .font(.caption.weight(.bold))
