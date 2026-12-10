@@ -156,3 +156,7 @@
 "Joy" = "摇杆";
 "Spoofing" = "传送中";
 "Teleport your location.\nNo computer required." = "传送你的位置。\n不需要电脑。";
+
+/* 配对流程补齐 */
+"Connect this iPhone first" = "先连接这台 iPhone";
+"Pairing" = "配对中";

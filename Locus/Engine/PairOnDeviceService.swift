@@ -166,7 +166,7 @@ final class PairOnDeviceService: ObservableObject {
 
     private static func postPINNotification(_ pin: String) {
         let content = UNMutableNotificationContent()
-        content.title = "酷客 pairing code"
+        content.title = "配对验证码"
         content.body = pin
         content.sound = .default
         if #available(iOS 15.0, *) {

@@ -50,11 +50,11 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>用于整理和删除重复照片。</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Locus uses your real location so you can aim the map and return home after teleporting.</string>
+	<string>酷客工具箱需要读取你的真实位置，用来把地图对准当前位置，传送后也能一键回到这里。</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Locus keeps a light location session alive so simulated GPS can stay active in the background.</string>
+	<string>酷客工具箱会在后台保持一个轻量定位会话，让模拟位置持续生效。</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Locus uses the local network to advertise as a pairable host (iOS 27 pairing) and to reach the developer tunnel (LocalDevVPN) for GPS override.</string>
+	<string>酷客工具箱使用本地网络进行本机配对，并连接 LocalDevVPN 的开发者隧道来修改定位。</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_remotepairing._tcp</string>

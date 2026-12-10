@@ -52,7 +52,7 @@ struct ToolboxHomeView: View {
         case .screen: ScreenTestView()
         case .sound: SoundMeterView()
         case .qr: QRCodeView()
-        case .location: RootView()
+        case .location: LocationGateView()
         case .network: NetworkToolsView()
         case .files: FileBrowserView()
         case .speed: SpeedTestView()
