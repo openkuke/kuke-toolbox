@@ -56,7 +56,7 @@ struct StatusBarView: View {
         case .connecting:
             return .status("Connecting…")
         case .active:
-            return .status("Spoofing")
+            return .status("调试中")
         case .reconnecting:
             return .status("Reconnecting…")
         case .dropped(let reason):
@@ -82,8 +82,8 @@ struct StatusBarView: View {
 
     private var title: String {
         switch display {
-        case .notSpoofing: return "Not Spoofing"
-        case .connectVPN: return "Connect LocalDevVPN"
+        case .notSpoofing: return "未开启调试"
+        case .connectVPN: return "连接 LocalDevVPN"
         case .status(let text): return text
         }
     }
@@ -224,7 +224,7 @@ struct BottomControlsView: View {
                     Button {
                         session.stop(pairing: pairing)
                     } label: {
-                        Text("Stop")
+                        Text("停止")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(minWidth: 72)
@@ -242,7 +242,7 @@ struct BottomControlsView: View {
                         }
                         session.teleport(to: pin, pairing: pairing)
                     } label: {
-                        Text("Teleport")
+                        Text("定位调试")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.black)
                             .frame(minWidth: 96)

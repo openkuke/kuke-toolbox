@@ -18,7 +18,7 @@ struct ToolboxHomeView: View {
         .init(title: "屏幕检测", subtitle: "坏点 / 漏光 / 灰阶", icon: "rectangle.on.rectangle", tint: .purple, kind: .screen),
         .init(title: "分贝仪", subtitle: "环境噪音实时测量", icon: "waveform", tint: .orange, kind: .sound),
         .init(title: "二维码", subtitle: "生成 / 保存到相册", icon: "qrcode", tint: .indigo, kind: .qr),
-        .init(title: "虚拟定位", subtitle: "传送 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
+        .init(title: "调试定位", subtitle: "模拟位置 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
         .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .teal, kind: .network),
         .init(title: "文件传输", subtitle: "浏览器上传下载", icon: "folder.fill", tint: .brown, kind: .files),
         .init(title: "网速测试", subtitle: "延迟 / 下行实测", icon: "speedometer", tint: .yellow, kind: .speed),
