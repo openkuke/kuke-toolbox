@@ -7,7 +7,7 @@ struct ToolboxHomeView: View {
     @State private var path: [Kind] = []
 
     enum Kind: Hashable {
-        case teleprompter, ringLight, decibel, network, wheel, countdown, scripts, settings
+        case teleprompter, ringLight, decibel, network, wheel, countdown, scripts, settings, locationSlot
     }
 
     private struct Tool: Identifiable {
@@ -76,7 +76,7 @@ struct ToolboxHomeView: View {
         case .wheel:        WheelView()
         case .countdown:    CountdownView()
         case .scripts:      ScriptLibraryView()
-        case .settings:     SettingsView()
+        case .settings:     ToolboxSettingsView()
         case .locationSlot: LocationGateView()
         }
     }
@@ -116,7 +116,7 @@ extension Color {
     }
 }
 
-struct SettingsView: View {
+struct ToolboxSettingsView: View {
     var body: some View {
         List {
             Section("应用") {
