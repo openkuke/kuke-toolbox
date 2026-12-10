@@ -16,10 +16,18 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+packages:
+  DesignFoundation:
+    url: https://github.com/NerdSnipe-Inc/design-foundation
+    from: 1.9.0
+
 targets:
   Locus:
     type: application
     platform: iOS
+    dependencies:
+      - package: DesignFoundation
+        product: DesignFoundation
     sources:
       - path: Locus
         excludes:

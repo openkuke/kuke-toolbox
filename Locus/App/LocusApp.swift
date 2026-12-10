@@ -1,4 +1,5 @@
 import SwiftUI
+import DesignFoundation
 
 @main
 struct LocusApp: App {
@@ -10,9 +11,10 @@ struct LocusApp: App {
     var body: some Scene {
         WindowGroup {
             ToolboxHomeView()
+            .dfThemePreset(.slate)
             .environmentObject(session)
             .environmentObject(pairing)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(.light)
             .onOpenURL { url in
                 handleIncoming(url)
             }

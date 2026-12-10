@@ -1,6 +1,6 @@
 import SwiftUI
+import DesignFoundation
 
-/// 调试定位使用须知（每次进入都显示）
 struct NoticeView: View {
     let onAgree: () -> Void
     let onDecline: () -> Void
@@ -14,49 +14,45 @@ struct NoticeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(spacing: 14) {
                 HStack(spacing: 12) {
                     Image(systemName: "exclamationmark.shield.fill")
-                        .font(.title)
-                        .foregroundStyle(.orange)
+                        .font(.title2)
+                        .foregroundStyle(Color(hex: 0x8A6D3B))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("调试定位使用须知").font(.title3.bold())
+                        Text("调试定位使用须知").font(.headline)
                         Text("请阅读后再使用").font(.caption).foregroundStyle(.secondary)
                     }
+                    Spacer()
                 }
-                .padding(.top, 6)
-
-                ForEach(points, id: \.0) { title, text in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(LocusTheme.accent)
-                        Text(text).font(.callout).lineSpacing(3)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                }
-
-                Button {
-                    onAgree()
-                } label: {
-                    Text("同意并开始")
-                        .font(.headline)
-                        .foregroundStyle(.black)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 15)
-                        .background(LocusTheme.accent, in: Capsule())
-                }
-                .buttonStyle(.plain)
                 .padding(.top, 4)
 
+                ForEach(points, id: \.0) { title, text in
+                    DFCard {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(title)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Color(hex: 0x5B6B82))
+                            Text(text)
+                                .font(.callout)
+                                .foregroundStyle(.primary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 2)
+                    }
+                }
+
+                DFButton("同意并开始") { onAgree() }
+                    .padding(.top, 6)
+
                 Button("不同意，返回") { onDecline() }
-                    .frame(maxWidth: .infinity)
                     .foregroundStyle(.secondary)
-                    .padding(.bottom, 10)
+                    .padding(.bottom, 12)
             }
-            .padding(20)
+            .padding(16)
         }
-        .background(Color(red: 0.06, green: 0.07, blue: 0.09).ignoresSafeArea())
+        .background(Color(hex: 0xF4F5F7).ignoresSafeArea())
         .navigationTitle("调试定位")
         .navigationBarTitleDisplayMode(.inline)
     }

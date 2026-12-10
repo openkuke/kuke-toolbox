@@ -1,48 +1,70 @@
 import SwiftUI
+import DesignFoundation
 
 struct ToolboxHomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    NavigationLink { LocationGateView() } label: { locationCard }
-                        .buttonStyle(.plain)
+                    NavigationLink { LocationGateView() } label: {
+                        DFCard {
+                            HStack(spacing: 14) {
+                                Image(systemName: "location.north.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(.white)
+                                    .frame(width: 52, height: 52)
+                                    .background(
+                                        LinearGradient(colors: [Color(hex: 0x8FA3BE), Color(hex: 0x6B7C96)],
+                                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    )
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("调试定位").font(.headline)
+                                    Text("模拟位置 · 路线 · 摇杆")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+                    .buttonStyle(.plain)
+
+                    DFCard {
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "info.circle")
+                                .foregroundStyle(.secondary)
+                            Text("本工具仅供开发者调试定位使用，进入前会显示使用须知。")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 .padding(16)
             }
-            .background(Color(red: 0.06, green: 0.07, blue: 0.09).ignoresSafeArea())
+            .background(Color(hex: 0xF4F5F7).ignoresSafeArea())
             .navigationTitle("酷客工具箱")
             .navigationBarTitleDisplayMode(.large)
         }
     }
+}
 
-    private var locationCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
-                Image(systemName: "location.north.fill")
-                    .font(.title2)
-                    .foregroundStyle(LocusTheme.accent)
-                    .frame(width: 48, height: 48)
-                    .background(LocusTheme.accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("调试定位").font(.title3.bold())
-                    Text("模拟位置 · 路线 · 摇杆").font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.secondary)
-            }
-            Text("仅供开发者调试定位使用，进入前会显示使用须知。")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.white.opacity(0.08)))
+extension Color {
+    init(hex: UInt32) {
+        self.init(
+            .sRGB,
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255,
+            opacity: 1
+        )
     }
 }
 
-/// 其余功能先保留代码、暂不显示，等逐个确认后再放回首页
 struct AboutView: View {
     var body: some View {
         List {
@@ -50,10 +72,6 @@ struct AboutView: View {
                 LabeledContent("名称", value: Bundle.main.kukeDisplayName)
                 LabeledContent("版本", value: Bundle.main.kukeVersion)
                 LabeledContent("Bundle ID", value: Bundle.main.bundleIdentifier ?? "-")
-            }
-            Section("说明") {
-                Text("本应用基于开源项目 Locus（MIT）改造，定位注入使用 MIT 许可的 idevice FFI。")
-                    .font(.footnote)
             }
         }
         .navigationTitle("关于")
