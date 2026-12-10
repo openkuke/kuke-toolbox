@@ -1,10 +1,8 @@
 import SwiftUI
 
-/// 文件：浏览 App 沙盒 Documents，局域网互传
 struct FileBrowserView: View {
     @StateObject private var server = WifiTransferServer()
     @State private var files: [URL] = []
-    @State private var showImporter = false
 
     private var documents: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -12,7 +10,7 @@ struct FileBrowserView: View {
 
     var body: some View {
         List {
-            Section("局域网传输") {
+            Section("电脑访问") {
                 HStack {
                     Text(server.running ? "已开启" : "已关闭")
                         .foregroundStyle(server.running ? .green : .secondary)
@@ -21,11 +19,13 @@ struct FileBrowserView: View {
                         server.running ? server.stop() : server.start()
                     }
                 }
-                if server.running, let ip = NetworkInfo.localIPAddress() {
-                    LabeledContent("电脑访问", value: "http://\(ip):\(server.port)")
-                        .font(.footnote)
+                if server.running, let ip = DeviceNet.localIP() {
+                    LabeledContent("地址", value: "http://\(ip):\(server.port)")
                 }
-                Text("手机和电脑连同一个 Wi‑Fi，电脑浏览器打开上面的地址即可下载文件。")
+                if !server.lastError.isEmpty {
+                    Text(server.lastError).font(.caption).foregroundStyle(.red)
+                }
+                Text("手机和电脑连同一个 Wi‑Fi，电脑浏览器打开上面的地址：可看目录、下载、删除、上传。")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("文件（\(files.count)）") {
@@ -43,13 +43,15 @@ struct FileBrowserView: View {
                 .onDelete(perform: delete)
             }
         }
-        .navigationTitle("文件")
+        .navigationTitle("文件传输")
         .onAppear(perform: reload)
         .onDisappear { server.stop() }
+        .refreshable { reload() }
     }
 
     private func reload() {
-        files = (try? FileManager.default.contentsOfDirectory(at: documents, includingPropertiesForKeys: [.fileSizeKey]))?.sorted { $0.lastPathComponent < $1.lastPathComponent } ?? []
+        files = (try? FileManager.default.contentsOfDirectory(at: documents, includingPropertiesForKeys: [.fileSizeKey]))?
+            .sorted { $0.lastPathComponent < $1.lastPathComponent } ?? []
     }
 
     private func sizeText(_ url: URL) -> String {

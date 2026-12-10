@@ -1,10 +1,6 @@
 import SwiftUI
 
-/// 工具箱首页：功能宫格
 struct ToolboxHomeView: View {
-    @EnvironmentObject private var session: SpoofSession
-    @EnvironmentObject private var pairing: PairingStore
-
     private struct Tool: Identifiable {
         let id = UUID()
         let title: String
@@ -12,18 +8,17 @@ struct ToolboxHomeView: View {
         let icon: String
         let tint: Color
         let kind: Kind
-        enum Kind { case location, device, storage, photos, battery, speed, network, files, about }
+        enum Kind { case dashboard, hardware, location, network, files, speed, battery, about }
     }
 
     private let tools: [Tool] = [
+        .init(title: "实时面板", subtitle: "CPU / 内存 / 网速 / 电量", icon: "waveform.path.ecg", tint: .green, kind: .dashboard),
+        .init(title: "硬件详情", subtitle: "芯片 / 屏幕 / 相机 / 存储", icon: "cpu", tint: .blue, kind: .hardware),
         .init(title: "虚拟定位", subtitle: "传送 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
-        .init(title: "设备信息", subtitle: "型号 / 电池 / 存储", icon: "iphone.gen3", tint: .blue, kind: .device),
-        .init(title: "存储分析", subtitle: "大文件 / 类型统计", icon: "internaldrive", tint: .teal, kind: .storage),
-        .init(title: "相册查重", subtitle: "找相似照片 / 批量删", icon: "photo.on.rectangle.angled", tint: .pink, kind: .photos),
-        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .green, kind: .battery),
-        .init(title: "网速测试", subtitle: "下行 / 延迟", icon: "speedometer", tint: .yellow, kind: .speed),
         .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .purple, kind: .network),
-        .init(title: "文件传输", subtitle: "局域网互传 / 浏览器", icon: "folder.fill", tint: .orange, kind: .files),
+        .init(title: "文件传输", subtitle: "浏览器上传下载", icon: "folder.fill", tint: .orange, kind: .files),
+        .init(title: "网速测试", subtitle: "延迟 / 下行实测", icon: "speedometer", tint: .yellow, kind: .speed),
+        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .teal, kind: .battery),
         .init(title: "关于", subtitle: "版本 / 开源说明", icon: "info.circle.fill", tint: .gray, kind: .about),
     ]
 
@@ -39,7 +34,7 @@ struct ToolboxHomeView: View {
                 .padding(16)
             }
             .background(Color(red: 0.06, green: 0.07, blue: 0.09).ignoresSafeArea())
-            .navigationTitle("工具箱")
+            .navigationTitle("酷客工具箱")
             .navigationBarTitleDisplayMode(.large)
         }
     }
@@ -47,14 +42,13 @@ struct ToolboxHomeView: View {
     @ViewBuilder
     private func destination(_ kind: Tool.Kind) -> some View {
         switch kind {
+        case .dashboard: DashboardView()
+        case .hardware: HardwareDetailView()
         case .location: RootView()
-        case .device: DeviceInfoView()
-        case .storage: StorageAnalysisView()
-        case .photos: PhotoDedupeView()
-        case .battery: BatteryHealthView()
-        case .speed: SpeedTestView()
         case .network: NetworkToolsView()
         case .files: FileBrowserView()
+        case .speed: SpeedTestView()
+        case .battery: BatteryHealthView()
         case .about: AboutView()
         }
     }
@@ -80,8 +74,8 @@ struct AboutView: View {
     var body: some View {
         List {
             Section("应用") {
-                LabeledContent("名称", value: Bundle.main.displayName)
-                LabeledContent("版本", value: Bundle.main.shortVersion)
+                LabeledContent("名称", value: Bundle.main.kukeDisplayName)
+                LabeledContent("版本", value: Bundle.main.kukeVersion)
                 LabeledContent("Bundle ID", value: Bundle.main.bundleIdentifier ?? "-")
             }
             Section("说明") {
@@ -94,8 +88,8 @@ struct AboutView: View {
 }
 
 extension Bundle {
-    var displayName: String { object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "酷客工具箱" }
-    var shortVersion: String {
+    var kukeDisplayName: String { object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "酷客工具箱" }
+    var kukeVersion: String {
         let v = object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         let b = object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
         return "\(v) (\(b))"
