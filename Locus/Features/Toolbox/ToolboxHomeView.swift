@@ -8,17 +8,21 @@ struct ToolboxHomeView: View {
         let icon: String
         let tint: Color
         let kind: Kind
-        enum Kind { case dashboard, hardware, location, network, files, speed, battery, about }
+        enum Kind { case dashboard, hardware, sensors, screen, sound, qr, location, network, files, speed, battery, about }
     }
 
     private let tools: [Tool] = [
         .init(title: "实时面板", subtitle: "CPU / 内存 / 网速 / 电量", icon: "waveform.path.ecg", tint: .green, kind: .dashboard),
         .init(title: "硬件详情", subtitle: "芯片 / 屏幕 / 相机 / 存储", icon: "cpu", tint: .blue, kind: .hardware),
+        .init(title: "传感器", subtitle: "加速度 / 陀螺仪 / 指南针", icon: "gyroscope", tint: .mint, kind: .sensors),
+        .init(title: "屏幕检测", subtitle: "坏点 / 漏光 / 灰阶", icon: "rectangle.on.rectangle", tint: .purple, kind: .screen),
+        .init(title: "分贝仪", subtitle: "环境噪音实时测量", icon: "waveform", tint: .orange, kind: .sound),
+        .init(title: "二维码", subtitle: "生成 / 保存到相册", icon: "qrcode", tint: .indigo, kind: .qr),
         .init(title: "虚拟定位", subtitle: "传送 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
-        .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .purple, kind: .network),
-        .init(title: "文件传输", subtitle: "浏览器上传下载", icon: "folder.fill", tint: .orange, kind: .files),
+        .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .teal, kind: .network),
+        .init(title: "文件传输", subtitle: "浏览器上传下载", icon: "folder.fill", tint: .brown, kind: .files),
         .init(title: "网速测试", subtitle: "延迟 / 下行实测", icon: "speedometer", tint: .yellow, kind: .speed),
-        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .teal, kind: .battery),
+        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .green, kind: .battery),
         .init(title: "关于", subtitle: "版本 / 开源说明", icon: "info.circle.fill", tint: .gray, kind: .about),
     ]
 
@@ -44,6 +48,10 @@ struct ToolboxHomeView: View {
         switch kind {
         case .dashboard: DashboardView()
         case .hardware: HardwareDetailView()
+        case .sensors: SensorsView()
+        case .screen: ScreenTestView()
+        case .sound: SoundMeterView()
+        case .qr: QRCodeView()
         case .location: RootView()
         case .network: NetworkToolsView()
         case .files: FileBrowserView()

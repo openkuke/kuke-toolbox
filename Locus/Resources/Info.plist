@@ -43,6 +43,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>用于测量环境噪音分贝，声音不会被保存或上传。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>用于找出相册里的相似照片，节省空间；照片不会上传。</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
