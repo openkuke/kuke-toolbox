@@ -108,8 +108,8 @@ final class PairOnDeviceService: ObservableObject {
     fileprivate func handleConnected() {
         phase = .deviceConnected
         Self.postPlainNotification(
-            title: "酷客 connected",
-            body: "Generating pairing code…"
+            title: "酷客工具箱 已连接",
+            body: "正在生成配对码…"
         )
     }
 
@@ -125,8 +125,8 @@ final class PairOnDeviceService: ObservableObject {
         phase = .succeeded
         teardown()
         Self.postPlainNotification(
-            title: "酷客 paired",
-            body: "RPPairing is ready. Connect LocalDevVPN, then teleport."
+            title: "配对完成",
+            body: "配对已就绪。请先连接 LocalDevVPN，再进入调试定位。"
         )
     }
 
