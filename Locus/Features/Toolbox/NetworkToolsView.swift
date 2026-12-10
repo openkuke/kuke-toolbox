@@ -11,7 +11,7 @@ struct NetworkToolsView: View {
     var body: some View {
         Form {
             Section("本机") {
-                LabeledContent("IP 地址", value: NetworkInfo.localIPAddress() ?? "未连接")
+                LabeledContent("IP 地址", value: DeviceNet.localIP() ?? "未连接")
             }
             Section("探测") {
                 TextField("域名或 IP", text: $host)
