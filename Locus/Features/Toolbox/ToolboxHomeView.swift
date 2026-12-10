@@ -1,39 +1,12 @@
 import SwiftUI
 
 struct ToolboxHomeView: View {
-    private struct Tool: Identifiable {
-        let id = UUID()
-        let title: String
-        let subtitle: String
-        let icon: String
-        let tint: Color
-        let kind: Kind
-        enum Kind { case dashboard, hardware, sensors, screen, sound, qr, location, network, files, speed, battery, about }
-    }
-
-    private let tools: [Tool] = [
-        .init(title: "实时面板", subtitle: "CPU / 内存 / 网速 / 电量", icon: "waveform.path.ecg", tint: .green, kind: .dashboard),
-        .init(title: "硬件详情", subtitle: "芯片 / 屏幕 / 相机 / 存储", icon: "cpu", tint: .blue, kind: .hardware),
-        .init(title: "传感器", subtitle: "加速度 / 陀螺仪 / 指南针", icon: "gyroscope", tint: .mint, kind: .sensors),
-        .init(title: "屏幕检测", subtitle: "坏点 / 漏光 / 灰阶", icon: "rectangle.on.rectangle", tint: .purple, kind: .screen),
-        .init(title: "分贝仪", subtitle: "环境噪音实时测量", icon: "waveform", tint: .orange, kind: .sound),
-        .init(title: "二维码", subtitle: "生成 / 保存到相册", icon: "qrcode", tint: .indigo, kind: .qr),
-        .init(title: "调试定位", subtitle: "模拟位置 / 路线 / 摇杆", icon: "location.north.fill", tint: LocusTheme.accent, kind: .location),
-        .init(title: "网络工具", subtitle: "Ping / DNS / 本机地址", icon: "network", tint: .teal, kind: .network),
-        .init(title: "文件传输", subtitle: "浏览器上传下载", icon: "folder.fill", tint: .brown, kind: .files),
-        .init(title: "网速测试", subtitle: "延迟 / 下行实测", icon: "speedometer", tint: .yellow, kind: .speed),
-        .init(title: "电池健康", subtitle: "电量曲线 / 充电状态", icon: "battery.75percent", tint: .green, kind: .battery),
-        .init(title: "关于", subtitle: "版本 / 开源说明", icon: "info.circle.fill", tint: .gray, kind: .about),
-    ]
-
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                    ForEach(tools) { tool in
-                        NavigationLink { destination(tool.kind) } label: { tile(tool) }
-                            .buttonStyle(.plain)
-                    }
+                VStack(spacing: 16) {
+                    NavigationLink { LocationGateView() } label: { locationCard }
+                        .buttonStyle(.plain)
                 }
                 .padding(16)
             }
@@ -43,41 +16,33 @@ struct ToolboxHomeView: View {
         }
     }
 
-    @ViewBuilder
-    private func destination(_ kind: Tool.Kind) -> some View {
-        switch kind {
-        case .dashboard: DashboardView()
-        case .hardware: HardwareDetailView()
-        case .sensors: SensorsView()
-        case .screen: ScreenTestView()
-        case .sound: SoundMeterView()
-        case .qr: QRCodeView()
-        case .location: LocationGateView()
-        case .network: NetworkToolsView()
-        case .files: FileBrowserView()
-        case .speed: SpeedTestView()
-        case .battery: BatteryHealthView()
-        case .about: AboutView()
+    private var locationCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "location.north.fill")
+                    .font(.title2)
+                    .foregroundStyle(LocusTheme.accent)
+                    .frame(width: 48, height: 48)
+                    .background(LocusTheme.accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("调试定位").font(.title3.bold())
+                    Text("模拟位置 · 路线 · 摇杆").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.secondary)
+            }
+            Text("仅供开发者调试定位使用，进入前会显示使用须知。")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
-    }
-
-    private func tile(_ tool: Tool) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Image(systemName: tool.icon)
-                .font(.title2)
-                .foregroundStyle(tool.tint)
-                .frame(width: 44, height: 44)
-                .background(tool.tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text(tool.title).font(.headline)
-            Text(tool.subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-        }
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.08)))
+        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.white.opacity(0.08)))
     }
 }
 
+/// 其余功能先保留代码、暂不显示，等逐个确认后再放回首页
 struct AboutView: View {
     var body: some View {
         List {
